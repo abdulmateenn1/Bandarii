@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Happy Birthday!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a3a2e;--soft:#8a6a58;--pill:#b4655a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#fbeee0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#fbeee0;color:var(--ink);font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.page{padding:14px}
+.frame{position:relative;max-width:1000px;margin:0 auto;border-radius:28px;overflow:hidden;padding:34px 18px;background:radial-gradient(circle at 18% 20%,#fff8ee 0,transparent 55%),linear-gradient(150deg,#f9e8d5,#f4dac4 60%,#edccb2)}
+.grid{position:relative;z-index:1;display:grid;gap:30px;align-items:center;grid-template-columns:1fr}
+@media (min-width:800px){.grid{grid-template-columns:1.05fr 1fr;padding:24px}}
+.ring{width:min(380px,100%);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.8),rgba(255,255,255,.2));border:2px solid rgba(180,101,90,.35);box-shadow:inset 0 0 40px rgba(255,255,255,.5);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:13% 6% 5%;text-align:center}
+h1{margin:0;line-height:1;font-weight:600;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere}
+h1 small{display:block;font-size:clamp(1rem,4.2vw,1.5rem);font-weight:400;letter-spacing:.28em}
+h1 b{display:block;font-size:clamp(1.8rem,7.6vw,2.8rem);letter-spacing:.04em;margin:6px 0}
+h1 em{display:block;font-style:normal;font-size:clamp(1.2rem,5.2vw,1.9rem);color:var(--soft)}
+.stage{display:flex;flex-direction:column;align-items:center;width:100%}
+.cake{width:46%;min-width:120px;position:relative;z-index:1}
+.cake svg{width:100%;height:auto;display:block;overflow:visible;animation:bob 3.2s ease-in-out infinite}
+.podium{width:72%;margin-top:-11%}
+.podium svg{width:100%;height:auto;display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.flame{transform-origin:center bottom;animation:flick 1s ease-in-out infinite alternate;cursor:pointer;transition:opacity .4s}
+.out .flame{opacity:0;animation:none;pointer-events:none}
+.smoke{opacity:0}
+.out .smoke{animation:rise 1.6s ease-out forwards}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.15,1.25) rotate(3deg)}}
+@keyframes rise{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+.right{text-align:center}
+.balloons{position:relative;height:190px;max-width:300px;margin:0 auto}
+.bl{position:absolute;width:26%;height:auto;animation:flt 5s ease-in-out infinite}
+.b1{left:6%;top:30px}.b2{left:36%;top:0;width:30%;animation-delay:1s}.b3{right:4%;top:36px;animation-delay:2s}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.wish{font-size:clamp(2rem,8vw,2.8rem);font-weight:600;letter-spacing:.06em;margin:10px 0 16px;line-height:1.1;text-transform:uppercase}
+button{font:inherit;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--pill);border:0;border-radius:999px;padding:14px 30px;min-height:48px;cursor:pointer;font-size:1rem}
+button:focus-visible,input:focus-visible,.flame:focus-visible{outline:3px solid #9fb0ff;outline-offset:3px}
+.note{color:var(--soft);line-height:1.6;margin:18px auto 0;max-width:340px;font-size:1.05rem}
+.name{display:block;margin-top:22px;color:var(--soft);font-size:.95rem}
+.name input{font:inherit;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:9px 14px;width:min(200px,55vw);text-align:center;margin-left:8px}
+.deco i{position:absolute;display:block;pointer-events:none}
+.disc{border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.1));border:1px solid rgba(180,101,90,.25)}
+.orb{border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#f5c6b0 45%,#c9826a);opacity:.85;animation:flt 7s ease-in-out infinite}
+.st{width:6px;height:26px;border-radius:2px;opacity:.9}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.ov{position:fixed;inset:0;background:rgba(90,58,46,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.ov[hidden]{display:none}
+.box{background:linear-gradient(160deg,#fff5e8,#f4d9c6);color:var(--ink);border-radius:24px;padding:28px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:pop .3s ease-out}
+.box h2{margin:0 0 6px;font-size:1.6rem}
+.box p{margin:0 0 18px;color:var(--soft)}
+.row{display:flex;gap:12px;justify-content:center}
+.box button{flex:1;background:#b4655a;color:#fff;letter-spacing:.04em}
+.box .no{background:transparent;color:#b4655a;border:2px solid #b4655a}
+.box.shake{animation:shake .4s}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.letter{position:relative;z-index:1;max-width:680px;margin:40px auto 0;padding:26px 22px;border-radius:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);line-height:1.75;font-size:1.05rem}
+.letter h2{margin:0 0 16px;font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.25;overflow-wrap:anywhere}
+.letter p{margin:0 0 16px;overflow-wrap:anywhere}
+.letter .treat{text-align:center;font-weight:600;font-size:1.3rem;margin:24px 0 0}
+@media (prefers-reduced-motion:reduce){.flame,.box,.box.shake,.cake svg,.bl,.orb{animation:none}}
+
+body.lock{overflow:hidden}
+#s1{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 30%,#fff3e6,#f4d9c6 70%);color:#6b4a3a;transition:opacity .7s}
+#s1.gone{opacity:0;pointer-events:none}
+.hint1{font-size:1.15rem;margin:0;color:#8a6a58;transition:opacity .4s}
+#s1.opened .hint1{opacity:0}
+.env{position:relative;width:min(300px,80vw);aspect-ratio:3/2;cursor:pointer;margin-top:110px}
+.env>div{position:absolute;border-radius:8px}
+.env .back{inset:0;background:#d9a68a;box-shadow:0 12px 30px rgba(107,74,58,.3)}
+.env .paper{left:8%;right:8%;top:6%;bottom:6%;background:#fffdf7;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:10px;font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;font-size:clamp(1.15rem,5.4vw,1.6rem);color:#6b3a3a;line-height:1.3;transition:transform .9s .5s ease;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.env.open .paper{transform:translateY(-62%)}
+.env .front{inset:0;background:#e8b99f;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{left:0;right:0;top:0;height:60%;background:#cf977a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s,z-index 0s .25s;z-index:3}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env .seal1{left:50%;top:58%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65a5a,#8e1f2a);color:#ffd9d9;display:flex;align-items:center;justify-content:center;z-index:4;transition:opacity .3s}
+.env.open .seal1{opacity:0}
+#s1 .go{background:#b4655a;opacity:0;pointer-events:none;transition:opacity .5s 1.5s;margin-top:40px}
+#s1.opened .go{opacity:1;pointer-events:auto}
+.cake{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.gap{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+.cut .gap{transform:scaleX(1);transition:transform .6s .25s}
+.slash{position:absolute;left:50%;top:-6%;bottom:2%;width:4px;margin-left:-2px;border-radius:4px;background:linear-gradient(180deg,transparent,#fff,transparent);transform:scaleY(0);transform-origin:top;opacity:0;pointer-events:none;z-index:3}
+.cut .slash{animation:sl .8s ease-out}
+@keyframes sl{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.letter{font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;color:#4a3520;background:radial-gradient(ellipse at 20% 10%,rgba(160,110,50,.25),transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(140,90,40,.3),transparent 50%),linear-gradient(135deg,#f6e7c1,#e9d3a1);border:1px solid #b08a50;border-radius:6px;box-shadow:inset 0 0 40px rgba(120,80,30,.35),0 14px 34px rgba(0,0,0,.45);backdrop-filter:none;font-size:1.12rem;line-height:1.75;padding:34px 24px}
+.letter:not([hidden]){animation:show .9s ease-out}
+@keyframes show{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.letter h2{font-weight:600;color:#6b3a1f;text-align:center;border-bottom:1px solid rgba(107,58,31,.4);padding-bottom:12px}
+.letter .treat{color:#8a2e2e}
+.seal{width:54px;height:54px;border-radius:50%;margin:22px auto 6px;background:radial-gradient(circle at 35% 30%,#d65a5a,#8e1f2a);color:#ffd9d9;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.letter .q{text-align:center;margin:18px 0 0}
+.letter .readbtn{display:block;margin:14px auto 0;background:#7a4a2a;letter-spacing:.06em}
+</style>
+</head>
+<body class="lock">
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="s1">
+  <p class="hint1" id="hint1">Tap the envelope 💌</p>
+  <div class="env" id="env" tabindex="0" role="button" aria-label="Open the envelope">
+    <div class="back"></div>
+    <div class="paper">Happy Birthday<br>Bandariyaaa 🎉</div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal1">♥</div>
+  </div>
+  <button class="go" id="go" type="button">Continue →</button>
+</div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="box" id="box">
+    <div id="ask">
+      <h2 id="ovt">Do you want to read a note from Notes app?</h2>
+      <p>It’s waiting for you.</p>
+      <div class="row"><button type="button" id="yes">Yes</button><button type="button" class="no" id="no">No</button></div>
+    </div>
+    <div id="ans" hidden>
+      <h2>Good girl 💗</h2>
+      <div class="row"><button type="button" id="ok">Continue</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="s2" hidden><div class="frame">
+  <div class="deco" aria-hidden="true">
+    <i class="disc" style="width:280px;height:280px;top:-100px;right:-70px"></i>
+    <i class="disc" style="width:170px;height:170px;top:30px;right:120px"></i>
+    <i class="orb" style="width:46px;height:46px;left:5%;top:24%"></i>
+    <i class="orb" style="width:26px;height:26px;right:8%;top:64%;animation-delay:2s"></i>
+    <i class="orb" style="width:60px;height:60px;left:-14px;bottom:6%;animation-delay:1s"></i>
+    <i class="st" style="left:12%;top:8%;background:#ffb08a;transform:rotate(35deg)"></i>
+    <i class="st" style="right:38%;top:12%;background:#9ad0ff;transform:rotate(-40deg)"></i>
+    <i class="st" style="left:46%;bottom:10%;background:#d98c7a;transform:rotate(60deg)"></i>
+    <i class="st" style="right:5%;bottom:26%;background:#ffb08a;transform:rotate(20deg)"></i>
+  </div>
+  <div class="grid">
+    <div class="ring">
+      <h1><small>Happy</small><b>Birthday</b><em>to <span id="who">Kewl Behnsss</span></em></h1>
+      <div class="stage">
+        <div class="cake" id="cake" tabindex="0" role="button" aria-label="Swipe across the cake to cut it">
+          <i class="slash"></i>
+          <svg viewBox="0 0 280 260" role="img" aria-label="Birthday cake with three candles">
+            <rect x="76" y="70" width="12" height="52" rx="3" fill="#5bc0eb"/>
+            <rect x="134" y="62" width="12" height="60" rx="3" fill="#ffc93c"/>
+            <rect x="192" y="70" width="12" height="52" rx="3" fill="#7bd9a5"/>
+            <g class="flame" tabindex="0" role="button" aria-label="Blow out the candles" id="f1"><path d="M82 66c-9-9-5-19 0-26 5 7 9 17 0 26z" fill="#ff9f1c"/><path d="M82 64c-4-4-2-9 0-12 2 3 4 8 0 12z" fill="#ffe066"/></g>
+            <g class="flame" style="animation-delay:.2s"><path d="M140 58c-9-9-5-19 0-26 5 7 9 17 0 26z" fill="#ff9f1c"/><path d="M140 56c-4-4-2-9 0-12 2 3 4 8 0 12z" fill="#ffe066"/></g>
+            <g class="flame" style="animation-delay:.4s"><path d="M198 66c-9-9-5-19 0-26 5 7 9 17 0 26z" fill="#ff9f1c"/><path d="M198 64c-4-4-2-9 0-12 2 3 4 8 0 12z" fill="#ffe066"/></g>
+            <g class="smoke" fill="none" stroke="#b9b2c6" stroke-width="3" stroke-linecap="round"><path d="M82 56q6-8 0-16"/><path d="M140 48q6-8 0-16"/><path d="M198 56q6-8 0-16"/></g>
+            <rect x="40" y="122" width="200" height="50" rx="14" fill="#ffb3c1"/>
+            <path d="M40 140q20 18 40 0t40 0 40 0 40 0 40 0v-8H40z" fill="#fff"/>
+            <rect x="20" y="172" width="240" height="64" rx="14" fill="#e79b8a"/>
+            <rect class="gap" x="133" y="124" width="14" height="112" fill="#ffe3a3"/>
+            <circle cx="70" cy="204" r="6" fill="#ffc93c"/><circle cx="140" cy="212" r="6" fill="#ff6b6b"/><circle cx="210" cy="204" r="6" fill="#7bd9a5"/>
+          </svg>
+        </div>
+        <div class="podium" aria-hidden="true">
+          <svg viewBox="0 0 240 60"><defs><linearGradient id="pg"><stop offset="0" stop-color="#d9b79f"/><stop offset=".45" stop-color="#fff4e8"/><stop offset="1" stop-color="#cfa88e"/></linearGradient></defs><ellipse cx="120" cy="44" rx="116" ry="14" fill="#b98f78"/><rect x="4" y="22" width="232" height="22" fill="url(#pg)"/><ellipse cx="120" cy="22" rx="116" ry="14" fill="#fff1e3"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="balloons" aria-hidden="true">
+        <svg class="bl b1" viewBox="0 0 60 110"><defs><radialGradient id="g1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe0cf"/><stop offset="1" stop-color="#d9825f"/></radialGradient></defs><ellipse cx="30" cy="36" rx="26" ry="32" fill="url(#g1)"/><path d="M26 66h8l-4 6z" fill="#d9825f"/><path d="M30 72q-8 14 0 24t0 14" fill="none" stroke="#a88070" stroke-opacity=".7" stroke-width="1.5"/></svg>
+        <svg class="bl b2" viewBox="0 0 60 110"><defs><radialGradient id="g2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0f0"/><stop offset=".4" stop-color="#e59a9a"/><stop offset="1" stop-color="#a84a4a"/></radialGradient></defs><ellipse cx="30" cy="36" rx="26" ry="32" fill="url(#g2)"/><path d="M26 66h8l-4 6z" fill="#a84a4a"/><path d="M30 72q8 14 0 24t0 14" fill="none" stroke="#a88070" stroke-opacity=".7" stroke-width="1.5"/></svg>
+        <svg class="bl b3" viewBox="0 0 60 110"><defs><radialGradient id="g3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#f0d08a"/><stop offset="1" stop-color="#c29a3a"/></radialGradient></defs><ellipse cx="30" cy="36" rx="26" ry="32" fill="url(#g3)"/><path d="M26 66h8l-4 6z" fill="#c29a3a"/><path d="M30 72q-8 14 0 24t0 14" fill="none" stroke="#a88070" stroke-opacity=".7" stroke-width="1.5"/></svg>
+      </div>
+      <div class="wish">Make a wish</div>
+      <p class="note" id="note">Swipe across the cake to cut it ✂️</p>
+    </div>
+  </div>
+<section class="letter" id="letter" hidden>
+  <h2>HAPPY BIRTHDAY YOU ABSOLUTE MENTAL PIECE AKA BANDARI,KEWL BEHNS😭</h2>
+  <p>HAPPY BIRTHDAYYYYY TO THE MOST UNBEARABLE, BRAINLESS, WEIRD, CONFUSING, AND SOMEHOW STILL TOLERABLE HUMAN BEING ON THIS PLANET. LIKE ACTUALLY, HOW DARE YOU BE BORN AND MAKE IT EVERYONE’S PROBLEM TO CELEBRATE YOU EVERY YEAR???? WHO GAVE YOU PERMISSION?????😒😒😒</p>
+  <p>First of all, congratulations on surviving another 365 days with that questionable brain of yours. Honestly, it’s a miracle. Every single day I wonder how you manage to function with approximately two brain cells, and both of them are apparently on vacation. But unfortunately, despite all your nonsense, I have to admit that life would be considerably more boring without your stupid existence. Don’t let this compliment get to your head, though. You’re still an idiot\bandari.</p>
+  <p>I hope you know that you’re genuinely one of the weirdest people I’ve ever encountered. Your thought process needs to be studied by NASA.🤡🤡. But somehow, somehow, you make even the most ordinary days entertaining. I could literally be doing absolutely nothing, receive one stupid message from you, and suddenly I’m questioning my entire existence while laughing like an insane person.</p>
+  <p>I hope this birthday gives you everything you want. I hope you get all the happiness, success, money, food, gifts. I hope you never run out of things to laugh about, never run out of reasons to smile, and never experience the tragedy of having to live without your favourite person annoying you. (Unfortunately, that person is me. You’re welcome.)</p>
+  <p>But jokes aside, I genuinely hope you have the most beautiful year ahead. I hope things work out for you even when you think they won’t. I hope you achieve every little thing you secretly wish for. I hope you never have to question whether you’re good enough because YOU ARE. And if anyone ever makes you feel otherwise, please give me their location. I just want to talk. Nothing illegal. Probably.</p>
+  <p>I hope you never change the little things that make you YOU. Your stupid laugh, your ridiculous reactions, your random mood changes, your dramatic storytelling and your talent for irritating me in ways I didn’t even know were humanly possible. PLEASE NEVER GET NORMAL. I HAVE ENOUGH NORMAL PEOPLE. I NEED PROFESSIONAL IDIOT LIKE YOU.</p>
+  <p>Also, I need you to understand that you are NOT allowed to disappear from my life just because you suddenly decide to become a mature, responsible adult. Absolutely not. I did not sign up for that. Who is going to listen to my nonsense? Who am I supposed to bother? Who will I send the most unnecessary updates to? Who will I randomly remember at the most inconvenient times and decide to disturb? EXACTLY. So please remain available for my nonsense indefinitely. This is not a request. This is a legal contract that I just made up.</p>
+  <p>And honestly, I hope we have a million more inside jokes to laugh horribly, conversations that make absolutely no sense, arguments over the most unnecessary things, and moments where we laugh so hard that we forget what we were even laughing about. I hope years from now we can look back at our old messages and wonder why we were genuinely acting like unemployed circus animals. I hope we never lose that kind of comfort where we can be our most embarrassing selves without having to think twice.</p>
+  <p>I don’t think you realise how much happiness you bring into the lives of people around you. You’re genuinely such a special little human, even if admitting that makes me physically uncomfortable. You deserve all the good things this world has to offer. You deserve people who make you feel appreciated, friendships that feel safe, days that don’t hurt, and happiness that doesn’t come with a thousand conditions. I hope you always have reasons to smile, even on the days when everything feels a little too much.</p>
+  <p>And I genuinely pray that Allah blesses you with the opportunity to go for Umrah, stand in front of the Kaaba, make all your duas, and have every little wish of your heart come true. I hope you get to visit Turkey too, explore every beautiful place, live your dream life, and be ridiculously happy. AND LISTEN, when you finally move to Turkey, don’t even think you’re getting rid of me because I WILL BE THERE. 😭 I’ll somehow find my way there just to annoy you, disturb your peace. May Allah make a way for both of us to get out of here, give us the opportunities we’ve been praying for, and let us live the lives we always talk about. Ameen. Muntaha muntaha what if these dreams turns into reality next year😭😭 you never know😭.</p>
+  <p>And please, for the love of everything, TAKE CARE OF YOURSELF. Eat properly, sleep properly, stop overthinking every single thing, stop being unnecessarily mean to yourself, and PLEASE USE THAT BRAIN OF YOURS OCCASIONALLY. I know it’s difficult, but i believe in you. 😭</p>
+  <p>Anyway, I could write approximately 900 more paragraphs about how annoying you are, but unfortunately, I have other important things to do, such as continuing to tolerate your existence.</p>
+  <p>HAPPY BIRTHDAY ONCE AGAIN, YOU LITTLE DISASTER. I hope your cake is delicious, your pictures turn out pretty, your gifts are expensive, your day is perfect, and your happiness is literally uncontrollable. I hope you get everything you deserve and a little extra because apparently you’re God’s favourite unfinished project.</p>
+  <p>And remember, no matter how old you get, you will ALWAYS be the same stupid little menace to me. You can grow taller, smarter, prettier, richer, more successful, whatever. I genuinely don’t care. You’ll still be the same idiot I can never take seriously.</p>
+  <p>YOU ABSOLUTE HEADACHE. NOW GO ENJOY YOUR DAY BEFORE I CHANGE MY MIND ABOUT BEING NICE TO YOU. 😭😭</p>
+  <p>Now, Don’t cry reading this. And don’t get emotional. I’m literally just being nice because it’s your birthday. Tomorrow i’ll be again trying to ragebait you, annoy you in every possible way.🫶🫶</p>
+  <p class="treat">(TREAT 👉👈👉👈)</p>
+  <div class="seal">♥</div>
+  <p class="q">Do you want to read a note from Notes app?</p>
+  <button class="readbtn" id="readnote" type="button">Read the note 📝</button>
+</section>
+</div></div>
+
+<script>
+(function(){
+  var cake=document.getElementById('cake'),btn=document.getElementById('blow'),note=document.getElementById('note');
+  var who=document.getElementById('who'),f1=document.getElementById('f1');
+  var cv=document.getElementById('c'),ctx=cv.getContext('2d'),parts=[],running=false;
+  var colors=['#e58f8f','#f0b26a','#d9825f','#c29a3a','#ffb3c1'];
+  var T1='Close your eyes, make a wish, then blow out the candles.';
+  var T2='Wishing you a day full of laughter, cake, and your favorite people. Here’s to another great year!';
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){cv.width=innerWidth;cv.height=innerHeight}
+  addEventListener('resize',size);size();
+
+  var AC=null;
+  function tune(d){
+    try{
+      AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+      if(AC.state==='suspended')AC.resume();
+      var seq=[[392,.75],[392,.25],[440,1],[392,1],[523.25,1],[493.88,2],[392,.75],[392,.25],[440,1],[392,1],[587.33,1],[523.25,2]];
+      var t=AC.currentTime+(d||0)+.05,b=.38;
+      seq.forEach(function(n){
+        var o=AC.createOscillator(),g=AC.createGain(),dur=n[1]*b;
+        o.type='triangle';o.frequency.value=n[0];
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+dur*.95);
+        o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur);t+=dur;
+      });
+    }catch(e){}
+  }
+
+  function prime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.resume)AC.resume()}catch(e){}}
+
+  function burst(){
+    if(reduce)return;
+    for(var i=0;i<140;i++){
+      parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-2,
+        s:Math.random()*8+4,c:colors[i%colors.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:0});
+    }
+    if(!running){running=true;tick()}
+  }
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){return p.y<cv.height+20&&p.life<260});
+    parts.forEach(function(p){
+      p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life++;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+      ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();
+    });
+    if(parts.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,cv.width,cv.height)}
+  }
+
+  var cut=false,s1=document.getElementById('s1'),s2=document.getElementById('s2'),letter=document.getElementById('letter');
+  function doCut(){
+    if(cut)return;cut=true;
+    cake.classList.add('cut','out');
+    note.textContent='Happy Birthday! 🎉 Scroll down for your wish ↓';
+    burst();tune(0);
+    setTimeout(function(){letter.hidden=false;letter.scrollIntoView({behavior:'smooth'})},2000);
+  }
+  var sx=0,sy=0,down=false;
+  cake.addEventListener('pointerdown',function(e){prime();down=true;sx=e.clientX;sy=e.clientY;try{cake.setPointerCapture(e.pointerId)}catch(x){}});
+  cake.addEventListener('pointermove',function(e){if(down&&Math.hypot(e.clientX-sx,e.clientY-sy)>50){down=false;doCut()}});
+  cake.addEventListener('pointerup',function(){down=false});
+  cake.addEventListener('pointercancel',function(){down=false});
+  cake.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();prime();doCut()}});
+
+  var env=document.getElementById('env'),opened=false;
+  function openEnv(){if(opened)return;opened=true;prime();env.classList.add('open');s1.classList.add('opened')}
+  env.addEventListener('click',openEnv);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+  document.getElementById('go').addEventListener('click',function(){
+    prime();s1.classList.add('gone');s2.hidden=false;window.scrollTo(0,0);
+    setTimeout(function(){s1.remove();document.body.classList.remove('lock')},700);
+  });
+
+  var ov=document.getElementById('ov'),box=document.getElementById('box'),ask=document.getElementById('ask'),ans=document.getElementById('ans');
+  function showAsk(){ask.hidden=false;ans.hidden=true;ov.hidden=false;box.classList.remove('shake');box.style.animation='none';void box.offsetWidth;box.style.animation=''}
+  document.getElementById('readnote').addEventListener('click',function(){prime();showAsk()});
+  document.getElementById('yes').addEventListener('click',function(){
+    ov.hidden=true;
+    setTimeout(function(){showAsk();box.classList.add('shake')},600);
+  });
+  document.getElementById('no').addEventListener('click',function(){
+    ov.hidden=true;tune(.4);
+    setTimeout(function(){ask.hidden=true;ans.hidden=false;ov.hidden=false;box.classList.remove('shake');box.style.animation='none';void box.offsetWidth;box.style.animation='';burst()},400);
+  });
+  document.getElementById('ok').addEventListener('click',function(){ov.hidden=true});
+})();
+</script>
+</body>
+</html>
